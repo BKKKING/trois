@@ -212,9 +212,9 @@ export default defineComponent({
 
       if (this.xr) {
         this.renderer.xr.enabled = true
-        this.renderer.setAnimationLoop(this.render)
+        this.renderer.setAnimationLoop(this.render.bind(this))
       } else {
-        requestAnimationFrame(this.renderLoop)
+        requestAnimationFrame(this.renderLoop.bind(this))
       }
     }
 
@@ -269,7 +269,7 @@ export default defineComponent({
       this.afterRenderCallbacks.forEach(e => e({ type: 'afterrender', renderer: this, time }))
     },
     renderLoop(time: number) {
-      if (this.raf) requestAnimationFrame(this.renderLoop)
+      if (this.raf) requestAnimationFrame(this.renderLoop.bind(this))
       this.render(time)
     },
   },
